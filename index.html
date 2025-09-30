@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pharma Slider Website</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<div class="container">
+			<h1>PharmaCare</h1>
+			<nav>
+				<ul>
+					<li><a href="#">Home</a></li>
+					<li><a href="#products">Products</a></li>
+					<li><a href="#about">About</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main>
+		<section class="slider-section">
+			<div class="slider-container">
+				<div class="slider" id="slider">
+					<div class="slide active">
+						<img src="https://images.unsplash.com/photo-1588776814546-ec7e8c1b1b1b?auto=format&fit=crop&w=800&q=80" alt="Pharma Product 1">
+						<div class="slide-caption">
+							<h2>Quality Medicines</h2>
+							<p>Trusted solutions for your health.</p>
+						</div>
+					</div>
+					<div class="slide">
+						<img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80" alt="Pharma Product 2">
+						<div class="slide-caption">
+							<h2>Expert Pharmacists</h2>
+							<p>Professional advice and care.</p>
+						</div>
+					</div>
+					<div class="slide">
+						<img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80" alt="Pharma Product 3">
+						<div class="slide-caption">
+							<h2>Fast Delivery</h2>
+							<p>Get your medicines at your doorstep.</p>
+						</div>
+					</div>
+				</div>
+				<button class="slider-btn prev" id="prevBtn">&#10094;</button>
+				<button class="slider-btn next" id="nextBtn">&#10095;</button>
+			</div>
+		</section>
+		<section id="products" class="products-section">
+			<h2>Our Products</h2>
+			<div class="products-grid">
+				<div class="product-card">
+					<img src="https://images.unsplash.com/photo-1514986888952-8cd320577b5c?auto=format&fit=crop&w=400&q=80" alt="Medicine 1">
+					<h3>Pain Relief Tablets</h3>
+					<p>Effective pain management for all ages.</p>
+				</div>
+				<div class="product-card">
+					<img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Medicine 2">
+					<h3>Vitamin Supplements</h3>
+					<p>Boost your immunity and stay healthy.</p>
+				</div>
+				<div class="product-card">
+					<img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80" alt="Medicine 3">
+					<h3>Antibiotics</h3>
+					<p>Trusted antibiotics for quick recovery.</p>
+				</div>
+			</div>
+		</section>
+		<section id="about" class="about-section">
+			<h2>About PharmaCare</h2>
+			<p>PharmaCare is dedicated to providing high-quality medicines and healthcare products. Our team of expert pharmacists ensures you get the best advice and care for your health needs.</p>
+		</section>
+		<section id="contact" class="contact-section">
+			<h2>Contact Us</h2>
+			<form class="contact-form">
+				<input type="text" placeholder="Your Name" required>
+				<input type="email" placeholder="Your Email" required>
+				<textarea placeholder="Your Message" required></textarea>
+				<button type="submit">Send Message</button>
+			</form>
+		</section>
+	</main>
+	<footer>
+		<div class="container">
+			<p>&copy; 2025 PharmaCare. All rights reserved.</p>
+		</div>
+	</footer>
+	<script>
+		const slides = document.querySelectorAll('.slide');
+		let currentSlide = 0;
+		const nextBtn = document.getElementById('nextBtn');
+		const prevBtn = document.getElementById('prevBtn');
+
+		function showSlide(index) {
+			slides.forEach((slide, i) => {
+				slide.classList.remove('active');
+				if (i === index) {
+					slide.classList.add('active');
+				}
+			});
+		}
+
+		nextBtn.addEventListener('click', () => {
+			currentSlide = (currentSlide + 1) % slides.length;
+			showSlide(currentSlide);
+		});
+
+		prevBtn.addEventListener('click', () => {
+			currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+			showSlide(currentSlide);
+		});
+
+		setInterval(() => {
+			currentSlide = (currentSlide + 1) % slides.length;
+			showSlide(currentSlide);
+		}, 4000);
+	</script>
+</body>
+</html>
